@@ -1,0 +1,26 @@
+kind = "web"
+  previewPath = "/"
+  title = "BookStore"
+  version = "1.0.0"
+  id = "artifacts/bookstore"
+  router = "path"
+
+  [[integratedSkills]]
+  name = "react-vite"
+  version = "1.0.0"
+
+  [[services]]
+  name = "web"
+  paths = [ "/" ]
+  localPort = 19990
+
+  [services.development]
+  run = "pnpm --filter @workspace/bookstore run dev"
+
+  [services.production]
+  build = [ "pnpm", "--filter", "@workspace/bookstore", "run", "build" ]
+  run = "pnpm --filter @workspace/bookstore run start"
+
+  [services.env]
+  PORT = "19990"
+  
