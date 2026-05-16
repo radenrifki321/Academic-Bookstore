@@ -14,6 +14,24 @@ const nextConfig: NextConfig = {
   },
   // Allow requests from the Replit proxy in dev mode
   allowedDevOrigins: ["*"],
+  // Prevent browser from caching JS/CSS chunks in dev — avoids stale-chunk 404s
+  // after a dev-server restart (which generates new content hashes).
+  async headers() {
+    if (process.env.NODE_ENV !== "production") {
+      return [
+        {
+          source: "/_next/static/:path*",
+          headers: [
+            {
+              key: "Cache-Control",
+              value: "no-store, must-revalidate",
+            },
+          ],
+        },
+      ];
+    }
+    return [];
+  },
 };
 
 export default nextConfig;

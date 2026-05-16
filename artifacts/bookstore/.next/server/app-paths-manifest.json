@@ -2,6 +2,13 @@
   "/api/books/route": "app/api/books/route.js",
   "/api/categories/route": "app/api/categories/route.js",
   "/api/auth/[...nextauth]/route": "app/api/auth/[...nextauth]/route.js",
+  "/api/cart/count/route": "app/api/cart/count/route.js",
+  "/api/books/[id]/route": "app/api/books/[id]/route.js",
+  "/api/cart/route": "app/api/cart/route.js",
+  "/api/orders/route": "app/api/orders/route.js",
   "/page": "app/page.js",
-  "/books/page": "app/books/page.js"
+  "/books/[id]/page": "app/books/[id]/page.js",
+  "/orders/page": "app/orders/page.js",
+  "/books/page": "app/books/page.js",
+  "/admin/messages/page": "app/admin/messages/page.js"
 }
